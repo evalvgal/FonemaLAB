@@ -1,0 +1,94 @@
+body {
+  background: radial-gradient(circle at 10% 10%, #FFF4E6 0%, #FFFBF5 45%, #EEF7F6 100%);
+  color: #2D3748;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* Animacions SVG per al flux d'aire, vibració i parpelleig */
+@keyframes airFlow {
+  0% { stroke-dashoffset: 24; opacity: 0.25; }
+  50% { opacity: 1; }
+  100% { stroke-dashoffset: 0; opacity: 0.25; }
+}
+
+@keyframes vibratePulse {
+  0%, 100% { transform: scale(1); opacity: 0.85; }
+  50% { transform: scale(1.18); opacity: 0.3; }
+}
+
+@keyframes blinkEye {
+  0%, 92%, 100% { transform: scaleY(1); }
+  95% { transform: scaleY(0.1); }
+}
+
+@keyframes keyPop {
+  0% { transform: scale(1); }
+  50% { transform: scale(0.92); }
+  100% { transform: scale(1); }
+}
+
+.air-stream {
+  stroke-dasharray: 6 6;
+  animation: airFlow 0.7s linear infinite;
+}
+
+.vocal-pulse {
+  transform-origin: center;
+  transform-box: fill-box;
+  animation: vibratePulse 0.45s ease-in-out infinite;
+}
+
+.eye-blink {
+  transform-origin: center;
+  transform-box: fill-box;
+  animation: blinkEye 5.5s ease-in-out infinite;
+}
+
+.key-active {
+  animation: keyPop 0.22s ease-out;
+  transform: translateY(2px);
+  box-shadow: 0 0 0 4px rgba(43, 179, 163, 0.35) !important;
+}
+
+/* Scrollbar suau i discret */
+.custom-scroll::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+.custom-scroll::-webkit-scrollbar-thumb {
+  background: #CBD5E1;
+  border-radius: 999px;
+}
+.custom-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+/* Botons amb efecte tàctil per a PDI */
+.tactile-btn {
+  transition: transform 0.12s ease, box-shadow 0.12s ease, background-color 0.15s ease;
+}
+.tactile-btn:active {
+  transform: translateY(2px);
+}
+
+/* ---------- Adaptació a pantalles (l'escala la calcula js/views/fitView.js) ---------- */
+html, body { width: 100%; height: 100%; margin: 0; overflow: hidden; }
+#app { display: flex; flex-direction: column; transform-origin: top left; }
+
+@media (pointer: coarse) {
+  button { min-height: 44px; min-width: 44px; }
+}
+
+/* Pantalles estretes: versió compacta */
+@media (max-width: 1023px) {
+  #app main { gap: 0.5rem; }
+  #app main div:has(> div > #headSvg) { grid-template-columns: repeat(12, minmax(0, 1fr)); }
+  #app div:has(> #headSvg) { grid-column: span 7 / span 7; }
+  #app div:has(> #frontSvg) { grid-column: span 5 / span 5; }
+  #app div:has(> div > div > #headSvg) { min-height: 0; }
+  #headSvg { max-height: 14rem; }
+  #frontSvg { max-height: 11rem; }
+  #gridConsonants { grid-template-columns: repeat(9, minmax(0, 1fr)); }
+  #gridDigraphs { grid-template-columns: repeat(8, minmax(0, 1fr)); }
+  #gridClusters { grid-template-columns: repeat(8, minmax(0, 1fr)); }
+}

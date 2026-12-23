@@ -1,0 +1,498 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FonemaLAB Infantil — Articulació dels sons del català</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Tipografies arrodonides i amables per a Educació Infantil -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@500;600;700;800;900&family=Quicksand:wght@600;700&display=swap" rel="stylesheet" />
+
+  <script src="js/config/tailwind.config.js"></script>
+
+  <link rel="stylesheet" href="css/styles.css" />
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
+</head>
+<body class="">
+<div id="app">
+
+  <!-- ==================== CAPÇALERA ==================== -->
+  <header class="w-full px-4 sm:px-6 pt-3 pb-2 max-w-[90rem] mx-auto">
+    <div class="bg-white/90 backdrop-blur-md rounded-3xl shadow-card border border-orange-100 px-4 py-3 flex flex-col xl:flex-row items-center justify-between gap-3">
+      
+      <!-- Identitat -->
+      <div class="flex items-center gap-3 w-full xl:w-auto justify-between xl:justify-start">
+        <div class="flex items-center gap-3">
+          <div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-tealSoft to-skySoft flex items-center justify-center shadow-md text-white font-display font-black text-xl">
+            <svg class="w-7 h-7" viewBox="0 0 32 32" fill="none">
+              <path d="M8 21C8 14 13 9 20 9C23 9 25 11 25 14C25 18 22 22 16 22H11" stroke="white" stroke-width="2.6" stroke-linecap="round"/>
+              <path d="M12 18C14 16 18 16 20 18" stroke="#FFE8D6" stroke-width="2.6" stroke-linecap="round"/>
+              <circle cx="18" cy="13" r="1.4" fill="white"/>
+            </svg>
+          </div>
+          <div>
+            <h1 class="font-display font-extrabold text-xl sm:text-2xl leading-none text-ink tracking-tight">
+              Fonema<span class="text-tealSoft">LAB</span> <span class="text-coral text-base sm:text-lg font-bold">Infantil</span>
+            </h1>
+            <p class="text-xs text-slate-500 font-semibold mt-0.5">Laboratori visual d'articulació fonètica catalana</p>
+          </div>
+        </div>
+
+        <!-- Control ràpid d'àudio en mòbil -->
+        <div class="flex xl:hidden items-center gap-2">
+          <button id="audioToggleMobile" class="p-2.5 rounded-2xl bg-teal-50 text-tealSoft border border-teal-200 font-bold text-sm" title="Activar/Desactivar so">
+            <span class="audio-icon">🔊</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Selector gran de 2 modes -->
+      <nav class="flex bg-slate-100 p-1.5 rounded-2xl w-full xl:w-auto border border-slate-200/70" role="tablist" aria-label="Modes de treball">
+        <button id="tabMode1" role="tab" aria-selected="true"
+          class="flex-1 xl:flex-none px-5 py-2.5 rounded-xl font-extrabold text-sm sm:text-base transition-all bg-white text-tealSoft shadow-sm flex items-center justify-center gap-2">
+          <span class="text-lg">🎹</span>
+          <span>1. So / Combinació</span>
+        </button>
+        <button id="tabMode2" role="tab" aria-selected="false"
+          class="flex-1 xl:flex-none px-5 py-2.5 rounded-xl font-extrabold text-sm sm:text-base transition-all text-slate-500 hover:text-ink flex items-center justify-center gap-2">
+          <span class="text-lg">🧩</span>
+          <span>2. Paraules completes</span>
+        </button>
+      </nav>
+
+      <!-- Eines d'àudio i estat veu ca-ES -->
+      <div class="hidden xl:flex items-center gap-3">
+        <div id="voiceBadge" class="px-3 py-1.5 rounded-full text-xs font-bold bg-amber-50 text-amber-700 border border-amber-200 flex items-center gap-1.5" title="Estat de la síntesi de veu en català">
+          <span class="w-2 h-2 rounded-full bg-amber-400"></span>
+          <span>Comprovant veu...</span>
+        </div>
+        <button id="audioToggleBtn" class="tactile-btn px-4 py-2 rounded-2xl bg-teal-50 hover:bg-teal-100 text-tealSoft border border-teal-200 font-extrabold text-sm flex items-center gap-2">
+          <span id="audioIcon">🔊</span>
+          <span id="audioLabel">So activat</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ==================== CONTINGUT PRINCIPAL ==================== -->
+  <main class="flex-1 w-full max-w-[90rem] mx-auto px-4 sm:px-6 pb-5 pt-2 flex flex-col lg:grid lg:grid-cols-12 gap-4 items-stretch">
+
+    <!-- COLUMNA ESQUERRA: SILUETA ANATÒMICA SVG (NUCLI DE L'APP) -->
+    <section class="lg:col-span-6 xl:col-span-5 flex flex-col gap-3">
+      <div class="bg-white rounded-[2rem] shadow-soft border border-orange-100 p-4 sm:p-5 flex-1 flex flex-col relative overflow-hidden">
+        
+        <!-- Barra superior de la silueta: Lletra gegant + Indicadors ràpids -->
+        <div class="flex items-start justify-between gap-2 z-10 mb-1">
+          <div class="flex items-center gap-3">
+            <div id="displayGlyph" class="min-w-[4.25rem] h-[4.25rem] px-3 rounded-2xl bg-gradient-to-br from-slate-100 to-slate-50 border-2 border-slate-200 flex items-center justify-center font-display font-black text-3xl sm:text-4xl text-slate-400 shadow-inner transition-all">
+              —
+            </div>
+            <div>
+              <div class="flex items-center gap-2 flex-wrap">
+                <span id="displayIPA" class="font-mono text-sm font-bold text-slate-500 bg-slate-100 px-2 py-0.5 rounded-lg">[ repòs ]</span>
+                <span id="displayModeTag" class="text-[0.6875rem] font-extrabold uppercase tracking-wide text-tealSoft bg-teal-50 px-2 py-0.5 rounded-lg">Boca relaxada</span>
+              </div>
+              <p id="displayShortName" class="text-sm font-extrabold text-ink mt-1">Prem una tecla o tria un so</p>
+            </div>
+          </div>
+
+          <!-- Botons ràpids: Repetir i Repòs -->
+          <div class="flex items-center gap-1.5 shrink-0">
+            <button id="repeatSoundBtn" class="tactile-btn p-2.5 rounded-xl bg-orange-50 hover:bg-orange-100 text-coral border border-orange-200 font-bold text-sm" title="Repetir el so">
+              🔁
+            </button>
+            <button id="restBtn" class="tactile-btn p-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-600 border border-slate-200 font-bold text-sm" title="Tornar a repòs">
+              ↺
+            </button>
+          </div>
+        </div>
+
+        <!-- ÀREA DEL SVG ANATÒMIC (VISTA DOBLE: PERFIL + FRONTAL) -->
+        <div class="relative flex-1 flex items-center justify-center min-h-[18.125rem] sm:min-h-[21.25rem] my-1">
+          <!-- Fons decoratiu suau -->
+          <div class="absolute inset-2 rounded-[2rem] bg-gradient-to-b from-[#F0F9F8] to-[#FFF6EE] border border-teal-100/60"></div>
+
+          <!-- Etiqueta flotant del buffer de 2 tecles -->
+          <div id="bufferToast" class="hidden absolute top-3 left-1/2 -translate-x-1/2 z-20 px-4 py-1.5 rounded-full bg-berry text-white font-extrabold text-xs shadow-lg tracking-wide">
+            Combinació: <span id="bufferText"></span>...
+          </div>
+
+          <div class="relative z-10 w-full h-full grid grid-cols-1 sm:grid-cols-12 gap-2 items-center px-2 py-2">
+            
+            <!-- 1. VISTA DE PERFIL (Llengua, paladar i flux d'aire) -->
+            <div class="sm:col-span-7 flex flex-col items-center justify-center h-full">
+              <span class="text-[0.625rem] font-extrabold uppercase tracking-wider text-tealSoft/80 bg-white/80 px-2.5 py-0.5 rounded-full border border-teal-100 mb-1">
+                De costat (Llengua)
+              </span>
+              <svg id="headSvg" viewBox="0 0 420 380" class="w-full h-full max-h-[32rem] select-none" aria-label="Silueta anatòmica del cap humà mostrant la posició de la llengua">
+                <defs>
+                  <!-- Degradat suau per a la pell -->
+                  <linearGradient id="skinGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                    <stop offset="0%" stop-color="#FFEAD5" />
+                    <stop offset="100%" stop-color="#FAD4B4" />
+                  </linearGradient>
+                  <!-- Interior cavitat bucal -->
+                  <linearGradient id="mouthCavity" x1="0%" y1="0%" x2="100%" y2="100%">
+                    <stop offset="0%" stop-color="#8C2D42" />
+                    <stop offset="100%" stop-color="#5E1D2C" />
+                  </linearGradient>
+                  <!-- Llengua amable -->
+                  <linearGradient id="tongueGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+                    <stop offset="0%" stop-color="#FF7F8A" />
+                    <stop offset="100%" stop-color="#E64F60" />
+                  </linearGradient>
+                  <!-- Cavitat nasal -->
+                  <linearGradient id="nasalGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+                    <stop offset="0%" stop-color="#B8DDF0" />
+                    <stop offset="100%" stop-color="#7CC4E8" />
+                  </linearGradient>
+                  <!-- Aura vibració cordes vocals -->
+                  <radialGradient id="vocalGlow" cx="50%" cy="50%" r="50%">
+                    <stop offset="0%" stop-color="#FFB703" stop-opacity="0.9" />
+                    <stop offset="60%" stop-color="#FF7B6B" stop-opacity="0.5" />
+                    <stop offset="100%" stop-color="#FF7B6B" stop-opacity="0" />
+                  </radialGradient>
+                </defs>
+
+                <!-- 1. COLL I CAP (Perfil amable mirant a l'esquerra) -->
+                <g id="headBase">
+                  <!-- Cabell / silueta superior posterior -->
+                  <path d="M210,36 C285,32 340,86 335,165 C332,208 310,242 292,265 L292,340 L185,340 L185,295 C140,295 118,282 114,262 C110,244 102,228 96,216 C88,200 72,190 68,180 C64,169 78,154 96,138 C102,102 128,42 210,36 Z"
+                        fill="url(#skinGrad)" stroke="#E3B391" stroke-width="3" />
+                  <!-- Cabell decoratiu càlid -->
+                  <path d="M108,116 C106,62 156,28 228,32 C294,35 344,82 338,152 C334,186 322,216 300,238 C295,212 288,184 268,162 C250,142 232,126 232,96 C232,80 218,74 202,76 C174,80 144,98 108,116 Z"
+                        fill="#6C4E3D" />
+                  <!-- Orella -->
+                  <path d="M274,175 C292,172 298,196 288,214 C282,224 270,224 266,216" fill="#F9CEAA" stroke="#DCA986" stroke-width="2.5" stroke-linecap="round"/>
+                  <path d="M276,188 C283,189 283,204 275,208" fill="none" stroke="#DCA986" stroke-width="2" stroke-linecap="round"/>
+                  <!-- Galta sonrosada -->
+                  <ellipse cx="148" cy="196" rx="18" ry="10" fill="#FF9E9E" opacity="0.32" />
+                  <!-- Ull (amb parpelleig suau) -->
+                  <g class="eye-blink">
+                    <ellipse cx="132" cy="144" rx="8" ry="9" fill="#2D3748" />
+                    <circle cx="130" cy="140" r="2.8" fill="#FFFFFF" />
+                  </g>
+                  <!-- Cella -->
+                  <path d="M118,128 Q132,121 146,127" fill="none" stroke="#5B3F2E" stroke-width="3.5" stroke-linecap="round"/>
+                </g>
+
+                <!-- 2. CAVITAT NASAL -->
+                <g id="nasalCavity">
+                  <path id="nasalPath"
+                        d="M90,174 C105,162 128,148 164,148 C196,148 228,158 242,182 C230,186 218,186 205,180 C184,172 152,170 112,179 Z"
+                        fill="#F3C5A8" stroke="#E0A587" stroke-width="2" opacity="0.65" />
+                </g>
+
+                <!-- 3. FARINGE I CAVITAT BUCAL -->
+                <path d="M106,228 C108,200 130,184 166,184 C205,184 242,196 248,236 L248,332 L212,332 L212,268 C190,276 150,276 118,262 Z"
+                      fill="url(#mouthCavity)" />
+
+                <!-- 4. PALADAR DUR (Os) -->
+                <path d="M112,194 C132,182 162,180 194,185 L194,193 C162,188 134,190 114,202 Z"
+                      fill="#FAD4B4" stroke="#E0A388" stroke-width="1.5" />
+
+                <!-- 5. PALADAR TOU / ÚVULA (Animat: baixa en nasals, puja en orals) -->
+                <path id="velumPath"
+                      d="M192,185 C208,187 224,192 234,204 C237,208 232,213 227,209 C218,200 205,195 192,193 Z"
+                      fill="#F28E98" stroke="#D96B78" stroke-width="1.5" />
+
+                <!-- 6. DENTS SUPERIORS -->
+                <path d="M109,200 L118,200 L119,213 C119,216 116,217 113,217 C110,217 109,215 109,212 Z"
+                      fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.2" />
+
+                <!-- 7. DENTS INFERIORS (es mouen amb la mandíbula) -->
+                <g id="lowerJawGroup">
+                  <path id="lowerTeeth"
+                        d="M110,236 L119,236 L119,246 C119,248 117,249 114,249 C111,249 110,248 110,245 Z"
+                        fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.2" />
+                </g>
+
+                <!-- 8. LLENGUA (Interpolació fluida SVG path) -->
+                <path id="tonguePath"
+                      d="M214,282 C202,256 176,240 146,238 C128,237 118,236 116,232 C116,227 126,224 146,224 C178,224 206,234 224,264 Z"
+                      fill="url(#tongueGrad)" stroke="#C83C4D" stroke-width="2" stroke-linejoin="round" />
+
+                <!-- 9. LLAVIS (Animats) -->
+                <path id="upperLip"
+                      d="M93,204 C98,200 106,198 112,202 C112,210 106,216 96,215 C91,214 90,208 93,204 Z"
+                      fill="#F27D7D" stroke="#D15D5D" stroke-width="1.5" />
+                <path id="lowerLip"
+                      d="M93,222 C98,218 106,220 112,226 C112,236 105,240 96,237 C91,235 90,226 93,222 Z"
+                      fill="#F27D7D" stroke="#D15D5D" stroke-width="1.5" />
+
+                <!-- 10. INDICADOR DE VIBRACIÓ DE LES CORDES VOCALS (Gola) -->
+                <g id="vocalCordsGroup" opacity="0.25">
+                  <circle id="vocalGlowCircle" cx="230" cy="296" r="24" fill="url(#vocalGlow)" opacity="0" />
+                  <path d="M218,292 Q230,296 242,292" fill="none" stroke="#94A3B8" stroke-width="3.5" stroke-linecap="round" id="vocalLine1" />
+                  <path d="M218,300 Q230,296 242,300" fill="none" stroke="#94A3B8" stroke-width="3.5" stroke-linecap="round" id="vocalLine2" />
+                  <text x="230" y="324" text-anchor="middle" font-size="10" font-weight="800" fill="#64748B" id="vocalText">Sord</text>
+                </g>
+
+                <!-- 11. FLUX D'AIRE ORAL (Fletxes sortint de la boca) -->
+                <g id="oralAirGroup" opacity="0">
+                  <path class="air-stream" d="M88,219 C70,219 52,216 30,212" fill="none" stroke="#2BB3A3" stroke-width="3.5" stroke-linecap="round" />
+                  <path class="air-stream" d="M88,226 C68,228 48,232 28,238" fill="none" stroke="#2BB3A3" stroke-width="3" stroke-linecap="round" />
+                  <polygon points="24,210 34,207 32,217" fill="#2BB3A3" />
+                  <polygon points="22,240 32,233 33,243" fill="#2BB3A3" />
+                </g>
+
+                <!-- 12. FLUX D'AIRE NASAL (Fletxes sortint del nas) -->
+                <g id="nasalAirGroup" opacity="0">
+                  <path class="air-stream" d="M198,162 C164,154 128,158 84,174 C64,178 48,176 28,168" fill="none" stroke="#4DA8DA" stroke-width="3.5" stroke-linecap="round" />
+                  <path class="air-stream" d="M78,180 C58,184 42,188 26,184" fill="none" stroke="#4DA8DA" stroke-width="2.5" stroke-linecap="round" />
+                  <polygon points="22,165 33,164 29,174" fill="#4DA8DA" />
+                </g>
+
+                <!-- Etiquetes anatòmiques discretes -->
+                <g font-size="10" font-weight="700" fill="#64748B" opacity="0.75">
+                  <text x="164" y="138" text-anchor="middle">Cavitat nasal</text>
+                  <text x="160" y="176" text-anchor="middle" fill="#B07154">Paladar</text>
+                </g>
+              </svg>
+            </div>
+
+            <!-- 2. VISTA FRONTAL (Llavis, dents i obertura) -->
+            <div class="sm:col-span-5 flex flex-col items-center justify-center h-full">
+              <span class="text-[0.625rem] font-extrabold uppercase tracking-wider text-coral bg-white/80 px-2.5 py-0.5 rounded-full border border-orange-100 mb-1">
+                De cara (Llavis)
+              </span>
+              <svg id="frontSvg" viewBox="0 0 220 260" class="w-full h-full max-h-[24rem] select-none" aria-label="Vista frontal de la cara mostrant la posició dels llavis">
+                <defs>
+                  <clipPath id="frontMouthClip">
+                    <path id="frontMouthClipPath" d="M76,162 Q110,162 144,162 Q110,162 76,162 Z" />
+                  </clipPath>
+                </defs>
+
+                <!-- Coll -->
+                <rect x="86" y="200" width="48" height="44" rx="14" fill="#FAD4B4" stroke="#E3B391" stroke-width="2.5" />
+
+                <!-- Orelles -->
+                <ellipse cx="44" cy="126" rx="12" ry="18" fill="#F9CEAA" stroke="#DCA986" stroke-width="2.5" />
+                <ellipse cx="176" cy="126" rx="12" ry="18" fill="#F9CEAA" stroke="#DCA986" stroke-width="2.5" />
+
+                <!-- Cara -->
+                <path d="M46,110 C46,56 76,34 110,34 C144,34 174,56 174,110 C174,166 150,214 110,214 C70,214 46,166 46,110 Z"
+                      fill="url(#skinGrad)" stroke="#E3B391" stroke-width="3" />
+
+                <!-- Cabell frontal amable -->
+                <path d="M44,104 C42,48 76,22 110,22 C146,22 178,48 176,104 C168,78 148,58 110,58 C72,58 52,78 44,104 Z"
+                      fill="#6C4E3D" />
+
+                <!-- Celles -->
+                <path d="M70,96 Q84,88 96,95" fill="none" stroke="#5B3F2E" stroke-width="3.5" stroke-linecap="round" />
+                <path d="M124,95 Q136,88 150,96" fill="none" stroke="#5B3F2E" stroke-width="3.5" stroke-linecap="round" />
+
+                <!-- Ulls (amb parpelleig) -->
+                <g class="eye-blink">
+                  <ellipse cx="83" cy="112" rx="7.5" ry="8.5" fill="#2D3748" />
+                  <circle cx="81" cy="108" r="2.6" fill="#FFFFFF" />
+                  <ellipse cx="137" cy="112" rx="7.5" ry="8.5" fill="#2D3748" />
+                  <circle cx="135" cy="108" r="2.6" fill="#FFFFFF" />
+                </g>
+
+                <!-- Galtes sonrosades -->
+                <ellipse cx="66" cy="144" rx="13" ry="8" fill="#FF9E9E" opacity="0.32" />
+                <ellipse cx="154" cy="144" rx="13" ry="8" fill="#FF9E9E" opacity="0.32" />
+
+                <!-- Nas senzill -->
+                <path d="M104,132 Q110,140 116,132" fill="none" stroke="#D9A07B" stroke-width="2.6" stroke-linecap="round" />
+
+                <!-- BOCA FRONTAL ANIMADA -->
+                <g id="frontMouthGroup">
+                  <!-- Interior de la boca -->
+                  <path id="frontMouthInner" d="M76,162 Q110,162 144,162 Q110,162 76,162 Z" fill="#6E2031" />
+                  <!-- Contingut retallat (dents i llengua) -->
+                  <g clip-path="url(#frontMouthClip)">
+                    <!-- Dents superiors -->
+                    <rect x="74" y="140" width="72" height="18" rx="3" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1" />
+                    <!-- Llengua interior -->
+                    <ellipse id="frontTongue" cx="110" cy="182" rx="22" ry="12" fill="#FF7F8A" />
+                    <!-- Dents inferiors -->
+                    <rect id="frontLowerTeeth" x="76" y="176" width="68" height="14" rx="3" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1" />
+                  </g>
+                  <!-- Contorn dels llavis -->
+                  <path id="frontUpperLip" d="M70,162 Q94,151 110,155 Q126,151 150,162 Q110,160 70,162 Z"
+                        fill="#F27D7D" stroke="#D15D5D" stroke-width="1.6" stroke-linejoin="round" />
+                  <path id="frontLowerLip" d="M70,162 Q110,160 150,162 Q110,174 70,162 Z"
+                        fill="#F27D7D" stroke="#D15D5D" stroke-width="1.6" stroke-linejoin="round" />
+                </g>
+              </svg>
+            </div>
+          </div>
+        </div>
+
+        <!-- 3 Indicadors visuals grans (Oral / Nasal / Sonor) -->
+        <div class="grid grid-cols-3 gap-2 z-10 mt-1">
+          <div id="badgeOral" class="rounded-2xl py-2 px-2 bg-slate-50 border border-slate-200 flex items-center justify-center gap-1.5 text-xs font-extrabold text-slate-400 transition-all">
+            <span>💨</span><span>Aire boca</span>
+          </div>
+          <div id="badgeNasal" class="rounded-2xl py-2 px-2 bg-slate-50 border border-slate-200 flex items-center justify-center gap-1.5 text-xs font-extrabold text-slate-400 transition-all">
+            <span>👃</span><span>Aire nas</span>
+          </div>
+          <div id="badgeVoiced" class="rounded-2xl py-2 px-2 bg-slate-50 border border-slate-200 flex items-center justify-center gap-1.5 text-xs font-extrabold text-slate-400 transition-all">
+            <span>〰️</span><span id="badgeVoicedText">Veu / Sord</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- COLUMNA DRETA: PANELLS DEL DOCENT (MODE 1 / MODE 2) -->
+    <section class="lg:col-span-6 xl:col-span-7 flex flex-col gap-4">
+
+      <!-- ==================== MODE 1: UN SOL SO / COMBINACIÓ ==================== -->
+      <div id="panelMode1" class="flex flex-col gap-4 h-full">
+
+        <!-- Targeta de guia pedagògica per al docent -->
+        <div class="bg-white rounded-[2rem] shadow-soft border border-orange-100 p-4 sm:p-5">
+          <div class="flex items-start gap-3">
+            <span class="text-2xl shrink-0">💡</span>
+            <p id="kidTipText" class="text-sm sm:text-base font-bold text-ink leading-snug">
+              Prem una lletra al teclat o toca un botó de sota per veure com es mou la llengua!
+            </p>
+          </div>
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 mt-3 pt-3 border-t border-slate-100 text-xs">
+            <div class="bg-slate-50 rounded-xl p-2 border border-slate-100">
+              <span class="block text-[0.625rem] font-extrabold uppercase text-slate-400">Punt</span>
+              <span id="metaPlace" class="font-extrabold text-ink">—</span>
+            </div>
+            <div class="bg-slate-50 rounded-xl p-2 border border-slate-100">
+              <span class="block text-[0.625rem] font-extrabold uppercase text-slate-400">Mode</span>
+              <span id="metaManner" class="font-extrabold text-ink">—</span>
+            </div>
+            <div class="bg-slate-50 rounded-xl p-2 border border-slate-100">
+              <span class="block text-[0.625rem] font-extrabold uppercase text-slate-400">Sonoritat</span>
+              <span id="metaVoice" class="font-extrabold text-ink">—</span>
+            </div>
+            <div class="bg-slate-50 rounded-xl p-2 border border-slate-100">
+              <span class="block text-[0.625rem] font-extrabold uppercase text-slate-400">Ressonància</span>
+              <span id="metaResonance" class="font-extrabold text-ink">—</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Graella de botons ràpids organitzada per categories -->
+        <div class="bg-white rounded-[2rem] shadow-soft border border-orange-100 p-4 sm:p-5 flex-1 flex flex-col gap-3.5 custom-scroll overflow-y-auto">
+          
+          <!-- Vocals -->
+          <div>
+            <h3 class="text-xs font-extrabold uppercase tracking-wider text-coral mb-2 flex items-center gap-1.5">
+              <span class="w-2.5 h-2.5 rounded-full bg-coral"></span> Vocals
+            </h3>
+            <div id="gridVocals" class="grid grid-cols-5 gap-2"></div>
+          </div>
+
+          <!-- Consonants simples -->
+          <div>
+            <h3 class="text-xs font-extrabold uppercase tracking-wider text-tealSoft mb-2 flex items-center gap-1.5">
+              <span class="w-2.5 h-2.5 rounded-full bg-tealSoft"></span> Consonants simples
+            </h3>
+            <div id="gridConsonants" class="grid grid-cols-6 sm:grid-cols-9 gap-2"></div>
+          </div>
+
+          <!-- Dígrafs catalans -->
+          <div>
+            <h3 class="text-xs font-extrabold uppercase tracking-wider text-berry mb-2 flex items-center gap-1.5">
+              <span class="w-2.5 h-2.5 rounded-full bg-berry"></span> Dígrafs catalans (2 tecles seguides)
+            </h3>
+            <div id="gridDigraphs" class="grid grid-cols-5 sm:grid-cols-7 gap-2"></div>
+          </div>
+
+          <!-- Grups consonàntics (animació seqüencial) -->
+          <div>
+            <h3 class="text-xs font-extrabold uppercase tracking-wider text-skySoft mb-2 flex items-center gap-1.5">
+              <span class="w-2.5 h-2.5 rounded-full bg-skySoft"></span> Grups consonàntics (transició encadenada)
+            </h3>
+            <div id="gridClusters" class="grid grid-cols-4 sm:grid-cols-8 gap-2"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ==================== MODE 2: PARAULES COMPLETES ==================== -->
+      <div id="panelMode2" class="hidden flex-col gap-4 h-full">
+        
+        <!-- Entrada de paraula i exemples ràpids -->
+        <div class="bg-white rounded-[2rem] shadow-soft border border-orange-100 p-4 sm:p-5">
+          <h2 class="font-display font-extrabold text-lg text-ink mb-2">Escriu una paraula en català</h2>
+          <div class="flex flex-col sm:flex-row gap-2.5">
+            <input id="wordInput" type="text" value="LLUNA" maxlength="20" autocomplete="off"
+              placeholder="Ex: PLUJA, CASA, MUNTANYA..."
+              class="flex-1 px-4 py-3 rounded-2xl bg-slate-50 border-2 border-slate-200 focus:border-tealSoft focus:bg-white outline-none font-display font-black text-xl sm:text-2xl uppercase tracking-widest text-ink" />
+            <button id="tokenizeBtn" class="tactile-btn px-6 py-3 rounded-2xl bg-tealSoft hover:bg-[#239c8e] text-white font-extrabold text-base shadow-btn shrink-0">
+              Preparar ✨
+            </button>
+          </div>
+
+          <!-- Paraules d'exemple ràpides -->
+          <div class="mt-3 flex flex-wrap gap-2 items-center">
+            <span class="text-xs font-bold text-slate-400 mr-1">Exemples:</span>
+            <div id="exampleWords" class="flex flex-wrap gap-1.5"></div>
+          </div>
+        </div>
+
+        <!-- Tira de fonemes / fitxes interactives -->
+        <div class="bg-white rounded-[2rem] shadow-soft border border-orange-100 p-4 sm:p-5 flex-1 flex flex-col justify-between gap-4">
+          <div>
+            <div class="flex items-center justify-between mb-3">
+              <h3 class="text-xs font-extrabold uppercase tracking-wider text-slate-400">Seqüència de sons (dígrafs agrupats automàticament)</h3>
+              <span id="wordStepCounter" class="text-xs font-extrabold px-2.5 py-1 rounded-full bg-teal-50 text-tealSoft">So 0 / 0</span>
+            </div>
+            
+            <div id="phonemeStrip" class="flex flex-wrap gap-2.5 min-h-[5.125rem] items-center justify-center p-4 rounded-2xl bg-slate-50 border-2 border-dashed border-slate-200">
+              <!-- Fitxes generades per JS -->
+            </div>
+
+            <!-- Guia del fonema actual en Mode Paraules -->
+            <div class="mt-4 p-3.5 rounded-2xl bg-orange-50/70 border border-orange-100 flex items-center gap-3">
+              <span class="text-2xl">💡</span>
+              <p id="wordTipText" class="text-sm sm:text-base font-bold text-ink">
+                Prem <strong>Reproduir tot</strong> o la tecla <strong>Espai</strong> per avançar pas a pas.
+              </p>
+            </div>
+          </div>
+
+          <!-- Controls de reproducció i velocitat -->
+          <div class="flex flex-col gap-3 pt-3 border-t border-slate-100">
+            <div class="flex flex-wrap items-center gap-2.5">
+              <button id="playWordBtn" class="tactile-btn flex-1 min-w-[9.375rem] py-3 px-4 rounded-2xl bg-coral hover:bg-[#ff6552] text-white font-extrabold text-base shadow-btn flex items-center justify-center gap-2">
+                <span>▶️</span><span>Reproduir tot</span>
+              </button>
+              <button id="nextStepBtn" class="tactile-btn flex-1 min-w-[9.375rem] py-3 px-4 rounded-2xl bg-skySoft hover:bg-[#3c97c9] text-white font-extrabold text-base shadow-btn flex items-center justify-center gap-2">
+                <span>⏭️</span><span>Següent (Espai)</span>
+              </button>
+              <button id="resetWordBtn" class="tactile-btn py-3 px-4 rounded-2xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-extrabold text-sm">
+                Reiniciar
+              </button>
+            </div>
+
+            <!-- Selector de velocitat -->
+            <div class="flex items-center justify-between flex-wrap gap-2 bg-slate-50 px-4 py-2 rounded-2xl border border-slate-200">
+              <span class="text-xs font-extrabold text-slate-500 uppercase tracking-wide">Velocitat d'animació:</span>
+              <div class="flex flex-wrap gap-1.5">
+                <button data-speed="1400" class="speed-btn px-3 py-1 rounded-xl text-xs font-extrabold bg-white text-slate-500 border border-slate-200">Molt lent</button>
+                <button data-speed="950" class="speed-btn px-3 py-1 rounded-xl text-xs font-extrabold bg-tealSoft text-white border border-tealSoft">Lent</button>
+                <button data-speed="550" class="speed-btn px-3 py-1 rounded-xl text-xs font-extrabold bg-white text-slate-500 border border-slate-200">Normal</button>
+                <button data-speed="320" class="speed-btn px-3 py-1 rounded-xl text-xs font-extrabold bg-white text-slate-500 border border-slate-200">Ràpida</button>
+                <button data-speed="180" class="speed-btn px-3 py-1 rounded-xl text-xs font-extrabold bg-white text-slate-500 border border-slate-200">Molt ràpida</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </section>
+  </main>
+
+  <!-- Peu discret -->
+  <footer class="max-w-[90rem] w-full mx-auto px-6 pb-2 flex items-center justify-between gap-3 text-[0.75rem] font-bold text-slate-500">
+    <span id="appInfo"></span>
+    <span id="screenResolution" class="text-right"></span>
+  </footer>
+
+  <!-- ==================== LÒGICA JAVASCRIPT ==================== -->
+  </div>
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>
