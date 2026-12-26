@@ -6,7 +6,7 @@ Eina web interactiva per treballar la **consciència fonològica i l'articulaci�
 
 - **So i combinació:** vocals, consonants, dígrafs i grups consonàntics, amb botons o teclat (incloses combinacions de dues tecles).
 - **Paraules:** descomposició en sons, reproducció completa o pas a pas (barra espaiadora) i velocitat ajustable.
-- **Visualització articulatòria:** vistes de perfil i frontal en SVG, amb indicadors d'aire oral, aire nasal i sonoritat.
+- **Visualització articulatòria:** vistes de perfil i frontal en 2D (SVG) i 3D (Three.js), amb indicadors d'aire oral, aire nasal i sonoritat.
 - **Àudio:** síntesi de veu `ca-ES` i sons generats amb la Web Audio API.
 
 ## Disseny adaptable

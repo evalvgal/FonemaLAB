@@ -7,6 +7,7 @@ import { renderAppInfo, renderResolution } from './views/footerView.js';
 import { initFit, fitToScreen } from './views/fitView.js';
 import { els } from './views/dom.js';
 import { applySvgPose, updateVisualIndicators } from './views/mouthView.js';
+import { init3D } from './views/mouth3D.js';
 import { renderMode, renderAudioState, renderVoiceStatus } from './views/uiView.js';
 import { initPhonemeController, showRestPose } from './controllers/phonemeController.js';
 import { initWordController, stopWordPlayback, playFullWordSequence } from './controllers/wordController.js';
@@ -24,6 +25,14 @@ function toggleAudio() {
   if (state.audioEnabled) getAudioContext();
 }
 
+function toggleView() {
+  const to3D = document.getElementById('view3dSide').classList.contains('hidden');
+  ['headSvg', 'frontSvg'].forEach(id => document.getElementById(id).classList.toggle('hidden', to3D));
+  ['view3dSide', 'view3dFront'].forEach(id => document.getElementById(id).classList.toggle('hidden', !to3D));
+  document.getElementById('viewToggleBtn').textContent = to3D ? 'Vista 2D' : 'Vista 3D';
+  fitToScreen();
+}
+
 function repeatSound() {
   if (!state.currentKey) return;
   getAudioContext();
@@ -34,6 +43,7 @@ function repeatSound() {
 // Els mòduls s'executen quan el DOM ja està analitzat
 initVoices(renderVoiceStatus);
 getAudioContext();
+init3D();
 initPhonemeController();
 applySvgPose(REST_SVG);
 updateVisualIndicators(null);
@@ -44,6 +54,7 @@ els.tabMode2.addEventListener('click', () => switchMode(2));
 els.audioToggleBtn.addEventListener('click', toggleAudio);
 els.audioToggleMobile.addEventListener('click', toggleAudio);
 els.restBtn.addEventListener('click', () => { stopWordPlayback(); showRestPose(); });
+document.getElementById('viewToggleBtn').addEventListener('click', toggleView);
 els.repeatSoundBtn.addEventListener('click', repeatSound);
 document.addEventListener('keydown', handleGlobalKeydown);
 

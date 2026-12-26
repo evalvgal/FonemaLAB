@@ -101,6 +101,7 @@
 
           <!-- Botons ràpids: Repetir i Repòs -->
           <div class="flex items-center gap-1.5 shrink-0">
+            <button type="button" id="viewToggleBtn" class="tactile-btn px-3 py-2 rounded-2xl bg-teal-50 border border-teal-200 text-tealSoft font-display font-black text-sm shadow-btn whitespace-nowrap">Vista 3D</button>
             <button id="repeatSoundBtn" class="tactile-btn p-2.5 rounded-xl bg-orange-50 hover:bg-orange-100 text-coral border border-orange-200 font-bold text-sm" title="Repetir el so">
               🔁
             </button>
@@ -252,6 +253,7 @@
                   <text x="160" y="176" text-anchor="middle" fill="#B07154">Paladar</text>
                 </g>
               </svg>
+              <div id="view3dSide" class="hidden w-full h-[22rem] text-xs text-center"></div>
             </div>
 
             <!-- 2. VISTA FRONTAL (Llavis, dents i obertura) -->
@@ -320,6 +322,7 @@
                         fill="#F27D7D" stroke="#D15D5D" stroke-width="1.6" stroke-linejoin="round" />
                 </g>
               </svg>
+              <div id="view3dFront" class="hidden w-full h-[22rem] text-xs text-center"></div>
             </div>
           </div>
         </div>
@@ -493,6 +496,13 @@
 
   <!-- ==================== LÒGICA JAVASCRIPT ==================== -->
   </div>
-  <script type="module" src="js/app.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <script>
+    // Obert amb doble clic (file://) els mòduls queden bloquejats: s'usa la versió empaquetada
+    const s = document.createElement('script');
+    if (location.protocol === 'file:') s.src = 'js/bundle.js';
+    else { s.type = 'module'; s.src = 'js/app.js'; }
+    document.body.appendChild(s);
+  </script>
 </body>
 </html>

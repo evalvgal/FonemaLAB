@@ -1,5 +1,6 @@
 /** Vista: animació de la boca (perfil i frontal) i indicadors. */
 import { els } from './dom.js';
+import { render3D, setAir } from './mouth3D.js';
 import { REST_SVG } from '../models/phonemeModel.js';
 
 const anim = { rafId: null, pose: { ...REST_SVG } };
@@ -13,6 +14,7 @@ function buildTonguePath(pts) {
 }
 
 export function applySvgPose(pose) {
+  render3D(pose);
   // 1. Llengua (perfil)
   els.tonguePath.setAttribute('d', buildTonguePath(pose.tongue));
 
@@ -109,6 +111,7 @@ export function animateToPose(targetPose, duration = 260) {
 }
 
 export function updateVisualIndicators(meta) {
+  setAir(meta);
   if (!meta) {
     els.oralAirGroup.setAttribute('opacity', '0');
     els.nasalAirGroup.setAttribute('opacity', '0');
