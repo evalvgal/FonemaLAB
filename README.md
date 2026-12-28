@@ -40,7 +40,6 @@ La darrera versió publicada es mostra a continuació mitjançant una insígnia 
 
 ![Versió](https://img.shields.io/github/v/release/evalvgal/FonemaLAB?label=versi%C3%B3&sort=semver&display_name=tag)
 
-
 La publicació d'una etiqueta amb el format `v*` (per exemple, `v1.0.0`) activa un flux de treball de GitHub Actions que genera automàticament un *Release* amb l'aplicació empaquetada, fet que manté la insígnia al dia.
 
 ## 👩‍💻 Autoria
@@ -181,4 +180,10 @@ Les representacions articulatòries tenen caràcter esquemàtic i orientatiu. No
 
 ## 📄 Llicència
 
-La llicència del projecte està pendent de definir.
+Aquest projecte es distribueix sota els termes de la **Llicència Apache, versió 2.0** ([Apache License 2.0](LICENSE)). El text complet de la llicència és disponible al fitxer [`LICENSE`](LICENSE) del repositori.
+
+Copyright © Eva Valverde Galcerán
+
+En resum, la llicència Apache 2.0 permet l'ús, la modificació i la redistribució del codi, tant amb finalitats comercials com no comercials, sempre que es respectin els termes de la llicència i es conservin els avisos de copyright i de llicència originals. El projecte es proporciona «tal com és», sense cap mena de garantia, tal com queda establert al text de la llicència.
+
+[![Llicència: Apache 2.0](https://img.shields.io/badge/lic%C3%A8ncia-Apache_2.0-blue.svg)](LICENSE)
