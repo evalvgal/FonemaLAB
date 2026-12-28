@@ -4,22 +4,22 @@ FonemaLAB és una eina web interactiva destinada al treball de la **consciència
 
 ## 📑 Índex
 
-- [✨ Funcionalitats](#funcionalitats)
-- [📱 Disseny adaptable](#disseny-adaptable)
-- [🔖 Versió](#versió)
-- [👩‍💻 Autoria](#autoria)
-- [🛠️ Tecnologies](#tecnologies)
-- [🚀 Execució en local](#execució-en-local)
-- [🏗️ Arquitectura (MVC)](#arquitectura-mvc)
-- [➕ Ampliació de continguts](#ampliació-de-continguts)
-- [🩺 Solució de problemes: la veu catalana no es reprodueix](#solució-de-problemes-la-veu-catalana-no-es-reprodueix)
-  - [🔍 Pas 1. Comprovacions bàsiques](#pas-1-comprovacions-bàsiques)
-  - [💾 Pas 2. Descàrrega i instal·lació de la veu ca-ES](#pas-2-descàrrega-i-instal·lació-de-la-veu-ca-es)
-  - [🔄 Pas 3. Reinici](#pas-3-reinici)
-  - [🆘 Pas 4. Si el problema persisteix](#pas-4-si-el-problema-persisteix)
-- [🔧 Altres problemes](#altres-problemes)
-- [⚠️ Avís](#avís)
-- [📄 Llicència](#llicència)
+- [✨ Funcionalitats](#-funcionalitats)
+- [📱 Disseny adaptable](#-disseny-adaptable)
+- [🔖 Versió](#-versió)
+- [👩‍💻 Autoria](#-autoria)
+- [🛠️ Tecnologies](#-tecnologies)
+- [🚀 Execució en local](#-execució-en-local)
+- [🏗️ Arquitectura (MVC)](#-arquitectura-mvc)
+- [➕ Ampliació de continguts](#-ampliació-de-continguts)
+- [🩺 Solució de problemes: la veu catalana no es reprodueix](#-solució-de-problemes-la-veu-catalana-no-es-reprodueix)
+  - [🔍 Pas 1. Comprovacions bàsiques](#-pas-1-comprovacions-bàsiques)
+  - [💾 Pas 2. Descàrrega i instal·lació de la veu ca-ES](#-pas-2-descàrrega-i-instal·lació-de-la-veu-ca-es)
+  - [🔄 Pas 3. Reinici](#-pas-3-reinici)
+  - [🆘 Pas 4. Si el problema persisteix](#-pas-4-si-el-problema-persisteix)
+- [🔧 Altres problemes](#-altres-problemes)
+- [⚠️ Avís](#-avís)
+- [📄 Llicència](#-llicència)
 
 ## ✨ Funcionalitats
 
